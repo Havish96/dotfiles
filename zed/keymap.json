@@ -1,0 +1,19 @@
+// Zed key bindings, on top of the "Cursor" base keymap (settings.json).
+// Reference: https://zed.dev/docs/key-bindings
+[
+  {
+    // New threads in the agent panel open Claude Agent (registry id claude-acp)
+    // instead of Zed's own agent, which has no model configured.
+    "context": "AgentPanel",
+    "bindings": {
+      "cmd-n": ["agent::NewExternalAgentThread", { "agent": "claude-acp" }],
+      "cmd-r": ["agent::NewExternalAgentThread", { "agent": "claude-acp" }]
+    }
+  },
+  {
+    // From anywhere: open a new Claude Agent thread.
+    "bindings": {
+      "cmd-alt-l": ["agent::NewExternalAgentThread", { "agent": "claude-acp" }]
+    }
+  }
+]

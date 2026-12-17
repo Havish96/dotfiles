@@ -2,6 +2,9 @@
 // Reference: https://zed.dev/docs/reference/all-settings
 {
   // ── Panels and app (set from Zed's UI) ──────────────────────────────────
+  "terminal": {
+    "working_directory": "current_file_directory"
+  },
   "git": {
     "date_format": "locale"
   },
@@ -18,7 +21,19 @@
   "agent": {
     "dock": "right",
     "favorite_models": [],
-    "model_parameters": []
+    "model_parameters": [],
+    // Terminal threads (agent panel > + > Terminal) start the Claude Code CLI.
+    "terminal_init_command": "claude"
+  },
+  // Claude Agent: Claude Code in the agent panel over ACP, from Zed's agent
+  // registry (id claude-acp). Uses its own bundled Claude CLI and ~/.claude.
+  "agent_servers": {
+    "claude-acp": {
+      "default_config_options": {
+        "model": "default"
+      },
+      "type": "registry"
+    }
   },
   "git_panel": {
     "dock": "left"

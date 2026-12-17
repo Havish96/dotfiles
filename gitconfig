@@ -11,7 +11,7 @@
 
 [core]
   pager = less -FRSX
-  editor = code --wait
+  editor = zed --wait
 
 [alias]
   co = checkout
@@ -44,6 +44,15 @@
 
   # Removes a file from the index
   unstage = reset HEAD --
+
+[diff]
+  tool = zed
+
+[difftool]
+  prompt = false
+
+[difftool "zed"]
+  cmd = zed --wait --diff "$LOCAL" "$REMOTE"
 
 [help]
   autocorrect = 1

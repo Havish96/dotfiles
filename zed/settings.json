@@ -1,0 +1,89 @@
+// Zed user settings. Defaults: command palette > "zed: open default settings".
+// Reference: https://zed.dev/docs/reference/all-settings
+{
+  // ── Panels and app (set from Zed's UI) ──────────────────────────────────
+  "git": {
+    "date_format": "locale"
+  },
+  "proxy": "",
+  "project_panel": {
+    "dock": "left"
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "agent": {
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "git_panel": {
+    "dock": "left"
+  },
+
+  // ── Extensions: installed automatically on startup ─────────────────────
+  // ruby: Ruby + ERB languages, Ruby LSP, Herb (ERB), rdbg debugger
+  // scss: Sass files (nc-app, nc-landing); toml: pyproject.toml
+  // emmet: HTML/ERB abbreviations (was emmet for erb in Cursor)
+  "auto_install_extensions": {
+    "html": true,
+    "ruby": true,
+    "scss": true,
+    "toml": true,
+    "emmet": true,
+    "material-icon-theme": true,
+    "spinel-theme": true
+  },
+
+  // ── Appearance ──────────────────────────────────────────────────────────
+  "theme": "Spinel Dark",
+  "icon_theme": "Zed (Default)",
+  "buffer_font_family": "Fira Code", // ligatures are on by default
+  "buffer_font_size": 15.0,
+  "tabs": {
+    "file_icons": true,
+    "git_status": true
+  },
+
+  // ── Keys ────────────────────────────────────────────────────────────────
+  // Cursor-style shortcuts (cmd-p, cmd-shift-p, cmd-b, cmd-l, cmd-k, ...).
+  "base_keymap": "Cursor",
+
+  // ── Editing ─────────────────────────────────────────────────────────────
+  "tab_size": 2,
+  "soft_wrap": "editor_width",
+  // Off everywhere, then on only for Ruby and Python (below): their formatters
+  // follow the projects' RuboCop / ruff config, and both repos are clean today.
+  // Prettier stays off so JS/SCSS/ERB files keep their house style.
+  "format_on_save": "off",
+
+  // ── Languages ───────────────────────────────────────────────────────────
+  "languages": {
+    "Ruby": {
+      // Ruby LSP (as in Cursor): completion, navigation, hover, plus RuboCop
+      // diagnostics and formatting through the project's bundle. This list
+      // replaces Zed's default one, so every other Ruby server is named off.
+      "language_servers": [
+        "ruby-lsp",
+        "!solargraph",
+        "!rubocop",
+        "!sorbet",
+        "!steep",
+        "!kanayago",
+        "!fuzzy-ruby-server",
+        "..."
+      ],
+      "format_on_save": "on"
+    },
+    "Python": {
+      // Defaults kept: basedpyright + ruff, imports sorted on format.
+      "format_on_save": "on"
+    },
+    "JavaScript": {
+      "language_servers": ["!emmet-language-server", "..."]
+    }
+  }
+}

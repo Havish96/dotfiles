@@ -41,8 +41,8 @@ export PATH="./bin:./node_modules/.bin:${PATH}"
 export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
 
-export BUNDLER_EDITOR=zed
-export EDITOR="zed --wait" # wait for the tab to close (rails credentials:edit, crontab -e, ...)
+export BUNDLER_EDITOR=code
+export EDITOR="code --wait" # wait for the tab to close (rails credentials:edit, crontab -e, ...)
 export VISUAL="$EDITOR"
 
 # Set the OpenSSL configuration file

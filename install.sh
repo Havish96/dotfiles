@@ -41,13 +41,6 @@ if [ ! -d "$ZSH_PLUGINS_DIR/zsh-syntax-highlighting" ]; then
 fi
 cd "$CURRENT_DIR"
 
-# Zed: symlink the whole config folder (Zed rewrites settings.json, which would replace a file link)
-# and put the `zed` command in ~/.local/bin, which zshrc adds to PATH
-mkdir -p ~/.config ~/.local/bin
-backup ~/.config/zed
-symlink $PWD/zed ~/.config/zed
-symlink /Applications/Zed.app/Contents/MacOS/cli ~/.local/bin/zed
-
 # Symlink SSH config file to the present `config` file for macOS and add SSH passphrase to the keychain
 if [[ `uname` =~ "Darwin" ]]; then
   target=~/.ssh/config

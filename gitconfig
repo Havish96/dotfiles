@@ -11,7 +11,7 @@
 
 [core]
   pager = less -FRSX
-  editor = zed --wait
+  editor = code --wait
 
 [alias]
   co = checkout
@@ -46,13 +46,13 @@
   unstage = reset HEAD --
 
 [diff]
-  tool = zed
+  tool = vscode
 
 [difftool]
   prompt = false
 
-[difftool "zed"]
-  cmd = zed --wait --diff "$LOCAL" "$REMOTE"
+[difftool "vscode"]
+  cmd = code --wait --diff "$LOCAL" "$REMOTE"
 
 [help]
   autocorrect = 1

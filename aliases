@@ -5,6 +5,4 @@ alias speedtest="curl -s https://raw.githubusercontent.com/sivel/speedtest-cli/m
 # Quickly serve the current directory as HTTP
 alias serve='ruby -run -e httpd . -p 8000' # Or python -m SimpleHTTPServer :)
 
-# Custom editor behavior: Zed is the main editor (zed CLI linked in ~/.local/bin)
-alias code="zed"
-alias vscode="/opt/homebrew/bin/code"
+# Editor: VS Code (code CLI linked in /opt/homebrew/bin)
